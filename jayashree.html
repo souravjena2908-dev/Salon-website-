@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Swati Makeover | Swati Makeover Luxury Unisex Salon</title>
+  <meta name="description" content="Swati Makeover — Luxury Glamour Unisex Salon. Style • Beauty • Confidence." />
+
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --panel:#121212;
+      --ink:#f3f3f3;
+      --muted:#b8b8b8;
+      --gold:#d4af37;
+      --gold-2:#b88a1e;
+      --accent:#ff66cc;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+      --radius:18px;
+      --ring: rgba(212,175,55,.35);
+    }
+
+    /* Reset & base */
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(212,175,55,.08), transparent 60%),
+                  radial-gradient(1000px 500px at 0% 110%, rgba(255,102,204,.06), transparent 50%),
+                  var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    img{display:block;max-width:100%}
+
+    /* Sticky Navbar */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(0,0,0,.55);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav-inner{
+      max-width:1200px; margin:auto; padding:14px 20px;
+      display:flex; align-items:center; justify-content:space-between;
+      transition: padding .25s ease;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; letter-spacing:.12em;
+      color:var(--gold);
+      font-weight:800; text-transform:uppercase;
+    }
+    .brand .dot{width:10px; height:10px; border-radius:999px; background:linear-gradient(145deg, var(--gold), var(--gold-2)); box-shadow:0 0 12px rgba(212,175,55,.8)}
+    .nav a{
+      color:var(--ink); text-decoration:none; font-weight:600; margin-left:22px;
+      transition:color .2s ease, text-shadow .2s ease;
+    }
+    .nav a:hover{color:var(--gold); text-shadow:0 0 12px rgba(212,175,55,.6)}
+    .cta-nav{
+      padding:10px 16px; border-radius:999px; border:1px solid var(--ring);
+      background:linear-gradient(135deg, rgba(212,175,55,.25), rgba(212,175,55,.05));
+      box-shadow: var(--shadow);
+    }
+
+    /* Sections */
+    section{padding:88px 20px}
+    .container{max-width:1200px; margin:auto}
+
+    /* Hero */
+    .hero{
+      min-height:78vh; display:grid; place-items:center; text-align:center;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.82)),
+        url('https://t3.ftcdn.net/jpg/02/18/33/70/360_F_218337017_QPrVHv5dTtoR8kI1k8SZd0gQT3MjkQd0.jpg') center/cover no-repeat;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .hero h1{
+      font-size: clamp(34px, 6vw, 64px);
+      letter-spacing:.08em; text-transform:uppercase;
+      color: var(--gold); text-shadow:0 0 20px rgba(212,175,55,.4);
+    }
+    .hero p{max-width:720px; margin:16px auto 26px; color:var(--muted); font-size:clamp(14px, 2.4vw, 18px)}
+    .btn{
+      padding:14px 22px; border:none; cursor:pointer; border-radius:999px; font-weight:800; letter-spacing:.06em;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color:#000; box-shadow:0 10px 25px rgba(212,175,55,.35);
+      transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .btn:hover{transform: translateY(-2px); filter:saturate(110%); box-shadow:0 14px 30px rgba(212,175,55,.5)}
+
+    /* Section titles */
+    .section-title{
+      display:inline-block; padding-bottom:8px; margin-bottom:28px;
+      border-bottom:2px solid var(--gold); text-transform:uppercase; letter-spacing:.14em; color:var(--gold)
+    }
+
+    /* Services */
+    .grid{
+      display:grid; gap:22px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .service{
+      grid-column: span 6;
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding:22px;
+      box-shadow: var(--shadow);
+      display:flex; gap:16px; align-items:center;
+      transition: transform .2s ease, box-shadow .25s ease, border-color .2s ease;
+    }
+    .service:hover{ transform: translateY(-6px); border-color: var(--ring); box-shadow:0 16px 38px rgba(0,0,0,.55)}
+    .chip{
+      background: rgba(212,175,55,.16); color:var(--gold);
+      border:1px solid var(--ring); padding:8px 12px; border-radius:999px; font-size:12px; letter-spacing:.08em;
+    }
+    .service h3{font-size:20px; margin-bottom:6px}
+    .service p{color:var(--muted)}
+
+    /* Gallery 3x2 grid */
+    .gallery-grid{
+      display:grid; gap:18px; margin-top:10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .shot{
+      position:relative; overflow:hidden; border-radius:16px;
+      border:1px solid rgba(212,175,55,.25);
+      box-shadow: var(--shadow);
+      aspect-ratio: 3 / 2;
+      background: #0e0e0e;
+    }
+    .shot img{width:100%; height:100%; object-fit:cover; transform: scale(1.02); transition: transform .45s ease}
+    .shot:after{
+      content:""; position:absolute; inset:0;
+      background: radial-gradient(350px 120px at 80% 10%, rgba(212,175,55,.18), transparent 50%),
+                  radial-gradient(300px 100px at 10% 90%, rgba(255,102,204,.15), transparent 55%);
+      pointer-events:none;
+    }
+    .shot:hover img{transform: scale(1.07)}
+
+    /* Testimonials */
+    .reviews{display:grid; gap:22px; grid-template-columns: repeat(12, 1fr)}
+    .review{
+      grid-column: span 6;
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius); padding:20px; box-shadow: var(--shadow);
+    }
+    .stars{color:var(--gold); letter-spacing:.15em; margin-bottom:6px}
+
+    /* Booking */
+    .booking-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: 22px; padding:26px; box-shadow: var(--shadow);
+      max-width:560px; margin:auto;
+    }
+    .row{display:grid; gap:14px; grid-template-columns: repeat(2, 1fr)}
+    .field{
+      display:flex; flex-direction:column; gap:8px; text-align:left;
+    }
+    label{font-size:12px; letter-spacing:.1em; color:var(--muted)}
+    input, select{
+      background:#0f0f0f; color:var(--ink);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:12px; padding:12px 14px; outline:none;
+      transition:border-color .2s ease, box-shadow .2s ease;
+    }
+    input:focus, select:focus{border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,175,55,.12)}
+    .submit{margin-top:10px}
+
+    /* Footer */
+    footer{
+      border-top:1px solid rgba(255,255,255,.08);
+      background: #0a0a0a;
+      padding:28px 20px; color:#cfcfcf; text-align:center;
+    }
+    footer a{color:var(--gold); text-decoration:none}
+    footer a:hover{text-decoration:underline}
+
+    /* Scroll reveal */
+    .reveal{opacity:0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease}
+    .reveal.show{opacity:1; transform:none}
+
+    /* Toast */
+    .toast{
+      position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px);
+      background:#0f0f0f; color:var(--ink); border:1px solid var(--ring);
+      padding:12px 16px; border-radius:12px; box-shadow: var(--shadow);
+      opacity:0; pointer-events:none; transition: opacity .25s ease, transform .25s ease;
+    }
+    .toast.show{opacity:1; transform:translateX(-50%)}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .service{grid-column: span 12}
+      .review{grid-column: span 12}
+      .row{grid-template-columns: 1fr}
+      .gallery-grid{grid-template-columns: repeat(2, 1fr)}
+    }
+    @media (max-width: 560px){
+      .nav-inner{flex-wrap:wrap; gap:10px; justify-content:center}
+      .gallery-grid{grid-template-columns: 1fr}
+      section{padding:72px 16px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="dot"></span> Swati Makeover</div>
+      <div class="links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Our Work</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#booking" class="cta-nav">Book Now</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="container reveal">
+      <h1>Luxury Glamour Unisex Salon</h1>
+      <p>Style • Beauty • Confidence — premium care, gold-standard hygiene, and handcrafted looks designed just for you.</p>
+      <a href="#booking"><button class="btn">Book Your Experience</button></a>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Our Premium Services</h2>
+
+      <div class="grid">
+        <div class="service reveal">
+          <div class="chip">From ₹999</div>
+          <div>
+            <h3>Luxury Haircut & Styling</h3>
+            <p>Signature cuts, blowouts, & post-care with aromatic hair spa.</p>
+          </div>
+        </div>
+
+        <div class="service reveal">
+          <div class="chip">From ₹1,999</div>
+          <div>
+            <h3>Royal Makeup</h3>
+            <p>Bridal, party & HD airbrush looks—flawless, camera-ready finish.</p>
+          </div>
+        </div>
+
+        <div class="service reveal">
+          <div class="chip">From ₹1,499</div>
+          <div>
+            <h3>Gold Facial Ritual</h3>
+            <p>Revive glow with premium actives & relaxing face massage.</p>
+          </div>
+        </div>
+
+        <div class="service reveal">
+          <div class="chip">From ₹1,799</div>
+          <div>
+            <h3>Aromatherapy Spa</h3>
+            <p>Detox body & mind with essential oils and deep relaxation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title">Our Work</h2>
+      <div class="gallery-grid">
+        <figure class="shot reveal">
+          <img src="https://content3.jdmagicbox.com/comp/agra/z1/0562p5612.5612.150317184434.x4z1/catalogue/swati-makeover-unisex-salon-and-master-stroke-shah-ganj-agra-airbrush-make-up-artists-2o5kbhzewy.jpg" alt="Airbrush makeup look" loading="lazy">
+        </figure>
+        <figure class="shot reveal">
+          <img src="https://swati.spa-center.in/images/portfolio/04.jpg" alt="Facial glow result" loading="lazy">
+        </figure>
+        <figure class="shot reveal">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtH4d0bj_K1kxSWJlLSD4YlqkrCpGHToB0bg&s" alt="Party makeup" loading="lazy">
+        </figure>
+        <figure class="shot reveal">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz9OHyvYdF99i1DxQVbnAeRIGq_HIfmJnD0w&s" alt="Hairstyle finish" loading="lazy">
+        </figure>
+        <figure class="shot reveal">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvJ0_Bbr_BgQ1iyW9q8TBcLw3aLaI_e9oEvA&s" alt="Bridal makeover" loading="lazy">
+        </figure>
+        <figure class="shot reveal">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaA1-sf_vJn1Nfl6E1ZVWI9sccJIrnIwS33g&s" alt="Spa ritual" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="container">
+      <h2 class="section-title">What Clients Say</h2>
+      <div class="reviews">
+        <div class="review reveal">
+          <div class="stars">★★★★★</div>
+          <p>“Truly a luxury experience! Best haircut and ambience in Bhubaneswar.”</p>
+          <small>— Priya Sharma</small>
+        </div>
+        <div class="review reveal">
+          <div class="stars">★★★★★</div>
+          <p>“Royal bridal makeup—photos came out stunning. Highly recommended!”</p>
+          <small>— Rahul Verma</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="booking">
+    <div class="container">
+      <h2 class="section-title">Book Your Luxury Slot</h2>
+
+      <form id="bookingForm" class="booking-card reveal" autocomplete="on" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" placeholder="Your Name" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="+91 XXXXX XXXXX" pattern="[0-9+\s-]{8,}" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="service">Service</label>
+            <select id="service" name="service" required>
+              <option value="">Select Service</option>
+              <option>Luxury Haircut</option>
+              <option>Royal Makeup</option>
+              <option>Gold Facial</option>
+              <option>Aromatherapy Spa</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="time">Time</label>
+            <input id="time" name="time" type="time" required />
+          </div>
+          <div class="field">
+            <label for="note">Note (optional)</label>
+            <input id="note" name="note" type="text" placeholder="Any preference or notes" />
+          </div>
+        </div>
+
+        <button class="btn submit" type="submit">Confirm Booking</button>
+        <small style="display:block;margin-top:8px;color:var(--muted)">You’ll receive a confirmation once accepted by the salon.</small>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <section id="contact">
+    <div class="container reveal">
+      <h2 class="section-title">Contact</h2>
+      <p style="color:var(--muted)">📍 First Floor, Plot No. 1727/13031, Murali Marg, Opp. Hi-Tech Square, Mancheswar, Bhubaneswar, Odisha 751017</p>
+      <p style="color:var(--muted)">📞 +91 98765 43210 &nbsp; • &nbsp; ✉ contact@swatimakeover.com</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2025 Swati Makeover — Luxury Unisex Salon • <a href="#booking">Book now</a>
+    </div>
+  </footer>
+
+  <!-- Minimal JS: scroll reveal + booking toast (front-end only) -->
+  <div id="toast" class="toast">✅ Booking sent for approval. We’ll confirm shortly.</div>
+  <script>
+    // Scroll reveal
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+      });
+    }, {threshold:.15});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Booking (front-end demo) — replace URL below with your live backend later
+    const form = document.getElementById('bookingForm');
+    const toast = document.getElementById('toast');
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+
+      const data = {
+        name: form.name.value.trim(),
+        phone: form.phone.value.trim(),
+        service: form.service.value,
+        date: form.date.value,
+        time: form.time.value,
+        note: form.note.value.trim()
+      };
+
+      // Basic front-end validation
+      if(!data.name || !data.phone || !data.service || !data.date || !data.time){
+        showToast('⚠ Please fill all required fields.');
+        return;
+      }
+
+      try{
+        // TODO: change to your deployed API (example below)
+        // const res = await fetch('https://YOUR-BACKEND/book', {
+        //   method:'POST',
+        //   headers:{'Content-Type':'application/json'},
+        //   body: JSON.stringify(data)
+        // });
+        // const out = await res.json();
+        // showToast(out.message || '✅ Booking submitted!');
+
+        // Demo success (no backend connected yet)
+        showToast('✅ Booking sent for approval. We’ll confirm shortly.');
+        form.reset();
+      }catch(err){
+        showToast('❌ Could not submit. Please try again.');
+      }
+    });
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(()=>toast.classList.remove('show'), 2600);
+    }
+  </script>
+</body>
+</html>
